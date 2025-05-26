@@ -8,4 +8,10 @@ class LedgerModel extends Model
 {
     protected $table = 'ledgers';
     protected $primaryKey = 'id';
+    protected $fillable = [
+        'party_name', 'account_type', 'transaction_date',
+        'reference_no', 'opening_balance', 'transaction_amount',
+        'closing_balance', 'notes'
+    ];
+    
 }

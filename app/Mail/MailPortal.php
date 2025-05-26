@@ -20,6 +20,7 @@ class MailPortal extends Mailable
     public function __construct(array $data)
     {
         $this->data = $data;
+        $this->attachment = $data['attachment'] ?? null;
     }
 
     /**
@@ -37,8 +38,18 @@ class MailPortal extends Mailable
      */
     public function content(): Content
     {
+        $view = '';
+
+        if ($this->data['type'] == 'Report') {
+            $view = 'emails.report_mail';
+        } elseif ($this->data['type'] == 'Invoice') {
+            $view = 'emails.invoice_mail';
+        } elseif ($this->data['type'] == 'Ledger') {
+            $view = 'emails.ledger_mail';
+        }
+
         return new Content(
-            view: 'emails.report_mail',
+            view: $view,
             with: ['data' => $this->data['body']],
         );
     }
@@ -48,8 +59,22 @@ class MailPortal extends Mailable
      *
      * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
-    public function attachments(): array
+    public function build()
     {
-        return [];
+        $email = $this->view($this->content()->view)
+                      ->with($this->content()->with)
+                      ->subject($this->envelope()->subject);
+
+        if ($this->attachment) {
+            $email->attach(
+                $this->attachment->getRealPath(),
+                [
+                    'as' => $this->attachment->getClientOriginalName(),
+                    'mime' => $this->attachment->getMimeType(),
+                ]
+            );
+        }
+
+        return $email;
     }
 }

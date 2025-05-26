@@ -8,18 +8,18 @@
     <div class="py-8">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-md">
-                <form action="#" method="POST" class="space-y-8">
-
+                <form action="{{ route('ledgers.store') }}" method="POST" class="space-y-8">
+                    @csrf
                     {{-- 🏢 Party Details --}}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Party Name</label>
-                            <input type="text" name="party_name" placeholder="XYZ Suppliers"
+                            <input type="text" name="party_name" required placeholder="XYZ Suppliers"
                                 class="w-full border-gray-300 dark:border-gray-600 rounded-lg py-2 px-4 text-sm">
                         </div>
                         <div>
                             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Account Type</label>
-                            <select name="account_type"
+                            <select name="account_type" required
                                 class="w-full border-gray-300 dark:border-gray-600 rounded-lg py-2 px-4 text-sm">
                                 <option value="">Select</option>
                                 <option>Credit</option>
@@ -32,7 +32,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Transaction Date</label>
-                            <input type="date" name="transaction_date"
+                            <input type="date" name="transaction_date" required
                                 class="w-full border-gray-300 dark:border-gray-600 rounded-lg py-2 px-4 text-sm">
                         </div>
                         <div>
@@ -46,18 +46,18 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                         <div>
                             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Opening Balance</label>
-                            <input type="text" value="₹10,000" disabled
-                                class="w-full bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 border-gray-300 dark:border-gray-600 rounded-lg py-2 px-4 text-sm">
+                            <input type="text" value="₹0.00" disabled
+                                class="w-full bg-gray-100 dark:bg-gray-700 text-gray-500 border-gray-300 rounded-lg py-2 px-4 text-sm">
                         </div>
                         <div>
                             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Transaction Amount</label>
-                            <input type="text" name="amount" placeholder="₹1,500"
+                            <input type="text" name="amount" placeholder="₹1,500" required
                                 class="w-full border-gray-300 dark:border-gray-600 rounded-lg py-2 px-4 text-sm">
                         </div>
                         <div>
                             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Closing Balance</label>
-                            <input type="text" value="₹8,500" disabled
-                                class="w-full bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 border-gray-300 dark:border-gray-600 rounded-lg py-2 px-4 text-sm">
+                            <input type="text" value="₹0.00" disabled
+                                class="w-full bg-gray-100 dark:bg-gray-700 text-gray-500 border-gray-300 rounded-lg py-2 px-4 text-sm">
                         </div>
                     </div>
 
@@ -76,7 +76,6 @@
                             Save Ledger
                         </button>
                     </div>
-
                 </form>
             </div>
         </div>

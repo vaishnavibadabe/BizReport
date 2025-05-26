@@ -111,31 +111,25 @@ class ReportController extends Controller
 
     public function sendEmail(Request $request)
     {
-
-        // dd($request);
         $request->validate([
             'to_email' => 'required|email',
             'subject' => 'required',
             'content'=>'required'
         ]);
-
+        $type = isset($request->type)?$request->type:'Report';
         $data = [
             'subject' => $request->subject,
             'body' => $request->content,
             'name'=>$request->to_name,
             'content'=>$request->content,
+            'type'=>$type,
+            'attachment' => $request->hasFile('attachment') ? $request->file('attachment') : null,
+
         ];
 
-        Mail::to($request->to_email)->send(new MailPortal($data));
-            // if ($request->hasFile('attachment')) {
-            //     $message->attach($request->file('attachment')->getRealPath(), [
-            //         'as' => $request->file('attachment')->getClientOriginalName(),
-            //         'mime' => $request->file('attachment')->getMimeType(),
-            //     ]);
-            // }
-        
+        $attachment = $request->hasFile('attachment') ? $request->file('attachment') : null;
 
-       // return response()->json(['message' => 'Email sent successfully.']);
+        Mail::to($request->to_email)->send(new MailPortal($data));
         return redirect()->route('reports')->with('success', 'Email sent successfully.');
 
     }

@@ -103,16 +103,16 @@
                                 <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">{{ $val->status }}</span>
                             </td>
                             <td class="px-6 py-4 flex space-x-3">
-                                <a href="javascript:void(0)" onclick="openViewModal({{ $val->id }})" class="hover:text-blue-600 flex items-center space-x-1 transition duration-150 me-3" title="View Report">
+                                <a href="javascript:void(0)" onclick="openReportViewModal({{ $val->id }})" class="hover:text-blue-600 flex items-center space-x-1 transition duration-150 me-3" title="View Report">
                                     <i class="fas fa-eye me-1"></i><span>View</span>
                                 </a>
-                                <a href="javascript:void(0)" onclick="openViewModal({{ $val->id }})" class="hover:text-blue-600 flex items-center space-x-1 transition duration-150 me-3" title="View Report">
+                                <a href="javascript:void(0)" onclick="openReportViewModal({{ $val->id }})" class="hover:text-blue-600 flex items-center space-x-1 transition duration-150 me-3" title="View Report">
                                     <i class="fas fa-pencil me-1"></i><span>Edit</span>
                                 </a>
                                 <a href="{{ route('download.report.pdf', $val->id) }}" class="hover:text-gray-600 flex items-center space-x-1 transition duration-150 me-3" title="Print Report">
                                     <i class="fas fa-print me-1"></i><span>Print</span>
                                 </a>
-                                <a href="javascript:void(0)" onclick="openEmailModal({{ $val->id }})"
+                                <a href="javascript:void(0)" onclick="openReportEmailModal({{ $val->id }})"
                                     class="hover:text-indigo-600 flex items-center space-x-1 transition duration-150 me-3" title="Email Report">
                                     <i class="fas fa-envelope me-1"></i><span>Email</span>
                                 </a>
@@ -120,8 +120,6 @@
                                     class="hover:text-red-600 flex items-center space-x-1 transition duration-150 me-3" title="Delete Report">
                                      <i class="fas fa-trash me-1"></i><span>Delete</span>
                                 </a>
-                                 
-                                
                             </td>
                         </tr>
                         @empty
@@ -190,27 +188,27 @@
     </div>
     <!-- VIEW Modal -->
    <!-- Report Details Modal -->
-<div class="modal fade" id="viewReportModal" tabindex="-1" aria-labelledby="viewReportModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content shadow-lg border-0 rounded-lg">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title" id="viewReportModalLabel">
-                    <i class="fas fa-file-alt me-2"></i>Report Details
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p>Loading...</p>
-            </div>
-           
+    <div class="modal fade" id="viewReportModal" tabindex="-1" aria-labelledby="viewReportModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg border-0 rounded-lg">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="viewReportModalLabel">
+                        <i class="fas fa-file-alt me-2"></i>Report Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Loading...</p>
+                </div>
+            
 
-            <div class="modal-footer px-4 py-3">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                    <i class="fas fa-times me-1"></i>Close
-                </button>
+                <div class="modal-footer px-4 py-3">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Close
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
 </x-app-layout>

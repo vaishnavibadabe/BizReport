@@ -76,14 +76,163 @@
                     }
                 });
             }
+            function InvoiceconfirmDelete(id) {
+                const csrfToken = $('meta[name="csrf-token"]').attr('content');
         
-            function openEmailModal(reportId) {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This action cannot be undone.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `/invoice/delete/${id}`,
+                            type: 'POST',
+                            data: {
+                                _method: 'DELETE',
+                                _token: csrfToken,
+                            },
+                            success: function (response) {
+                                Swal.fire("Deleted!", "The invoice has been deleted.", "success").then(() => {
+                                    location.reload();
+                                });
+                            },
+                            error: function (xhr) {
+                                Swal.fire("Error!", xhr.responseJSON.message || "Something went wrong.", "error");
+                            }
+                        });
+                    } else {
+                        Swal.fire('Cancelled', 'Your invoice is safe.', 'info');
+                    }
+                });
+            }
+            function LedgerconfirmDelete(id) {
+                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+        
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This action cannot be undone.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `/ledger/delete/${id}`,
+                            type: 'POST',
+                            data: {
+                                _method: 'DELETE',
+                                _token: csrfToken,
+                            },
+                            success: function (response) {
+                                Swal.fire("Deleted!", "The Ledger has been deleted.", "success").then(() => {
+                                    location.reload();
+                                });
+                            },
+                            error: function (xhr) {
+                                Swal.fire("Error!", xhr.responseJSON.message || "Something went wrong.", "error");
+                            }
+                        });
+                    } else {
+                        Swal.fire('Cancelled', 'Your Ledger is safe.', 'info');
+                    }
+                });
+            }
+            function openReportEmailModal(reportId) {
+
                 $('#modal_report_id').val(reportId);
                 $('#emailModal').modal('show');
+                
             }
-        
-            function openViewModal(reportId) {
-                // alert(reportId);
+            function openEmailModal(id)
+            {
+                  $('#modal_invoice_id').val(id);
+                  $('#emailModal').modal('show');
+            }
+            function openLedgerEmailModal(ledgerId)
+            {
+                $('#modal_invoice_id').val(ledgerId);
+                $('#LedgeremailModal').modal('show');
+            }
+            function openInvoiceEmailModal(invoiceId) {
+                $('#modal_invoice_id').val(invoiceId);
+                $('#emailModal').modal('show');
+            }
+            function openLedgerViewModal(ledgerId) {
+                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                $('#modal_invoice_id').val(ledgerId);
+
+                $.ajax({
+                    url: `/ledgers/${ledgerId}`,
+                    type: 'GET',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    success: function (response) {
+                        $('#viewLedgerModal .modal-body').html(`
+                            <div class="px-3 pt-2 pb-1">
+                                <h5 class="mb-4 border-bottom pb-2 text-primary">
+                                    <i class="fas fa-book-open me-1"></i>Ledger Information
+                                </h5>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-2">
+                                        <label class="fw-semibold">Party Name:</label>
+                                        <div class="text-muted">${response.party_name || '-'}</div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label class="fw-semibold">Account Type:</label>
+                                        <div class="text-muted">${response.account_type || '-'}</div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-2">
+                                        <label class="fw-semibold">Transaction Date:</label>
+                                        <div class="text-muted">${response.transaction_date || '-'}</div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label class="fw-semibold">Reference No:</label>
+                                        <div class="text-muted">${response.reference_no || '-'}</div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4 mb-2">
+                                        <label class="fw-semibold">Opening Balance:</label>
+                                        <div class="text-success">₹ ${response.opening_balance || '0.00'}</div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label class="fw-semibold">Transaction Amount:</label>
+                                        <div class="text-warning">₹ ${response.transaction_amount || '0.00'}</div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label class="fw-semibold">Closing Balance:</label>
+                                        <div class="text-danger">₹ ${response.closing_balance || '0.00'}</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="fw-semibold">Notes:</label>
+                                    <div class="text-muted">${response.notes || 'No notes available.'}</div>
+                                </div>
+                            </div>
+                        `);
+                        $('#viewLedgerModal').modal('show');
+                    },
+                    error: function () {
+                        Swal.fire("Error", "Failed to load ledger details.", "error");
+                    }
+                });
+            }
+
+            function openReportViewModal(reportId) {
                 $('#modal_report_id').val(reportId);
         
                 const csrfToken = $('meta[name="csrf-token"]').attr('content');
@@ -170,6 +319,126 @@
                 });
         
                 $('#viewReportModal').modal('show');
+            }
+        
+            function openInvoiceViewModal(invoiceId) {
+                $('#modal_invoice_id').val(invoiceId);
+                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+        
+                $.ajax({
+                    url: `invoice/${invoiceId}`,
+                    type: 'GET',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    success: function (response) {
+                        $('#viewInvoiceModal .modal-body').html(`
+                            <div class="container-fluid px-4 py-3">
+                                <h4 class="mb-4 border-bottom pb-2">Invoice Details</h4>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <strong>Invoice No:</strong>
+                                        <p class="text-muted mb-0">${response.invoice_no}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Invoice Title:</strong>
+                                        <p class="text-muted mb-0">${response.title}</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <strong>Invoice Date:</strong>
+                                        <p class="text-muted mb-0">${response.invoice_date}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Client Details:</strong>
+                                        <p class="text-muted mb-0">${response.client_details}</p>
+                                    </div>
+                                </div>
+
+                                <h5 class="mt-4 mb-3 border-bottom pb-2">Financial Summary</h5>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <strong>Subtotal:</strong>
+                                        <p class="text-muted mb-0">₹${response.total_before_tax}</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <strong>CGST:</strong>
+                                        <p class="text-muted mb-0">₹${response.cgst}</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <strong>SGST:</strong>
+                                        <p class="text-muted mb-0">₹${response.sgst}</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <strong>Total After Tax:</strong>
+                                        <p class="text-muted mb-0 fw-bold fs-5">₹${response.total_after_tax}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Amount in Words:</strong>
+                                        <p class="text-muted mb-0 fst-italic">${response.amount_in_words}</p>
+                                    </div>
+                                </div>
+
+                                <h5 class="mt-4 mb-3 border-bottom pb-2">Bank Details</h5>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <strong>Bank Name:</strong>
+                                        <p class="text-muted mb-0">${response.bank_name}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Account No:</strong>
+                                        <p class="text-muted mb-0">${response.account_no}</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <strong>IFSC Code:</strong>
+                                        <p class="text-muted mb-0">${response.ifsc_code}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>GST No:</strong>
+                                        <p class="text-muted mb-0">${response.gst_no}</p>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <strong>Bank Address:</strong>
+                                    <p class="text-muted mb-0">${response.bank_address}</p>
+                                </div>
+
+                                <h5 class="mt-4 mb-3 border-bottom pb-2">Miscellaneous</h5>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <strong>Generated By:</strong>
+                                        <p class="text-muted mb-0">${response.generated_by}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Status:</strong>
+                                        <p class="mb-0">
+                                            <span class="badge bg-${response.status === 'Completed' ? 'success' : 'warning'}">
+                                                ${response.status}
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+
+                        $('#viewInvoiceModal').modal('show');
+                    },
+                    error: function () {
+                        Swal.fire("Error", "Failed to load report.", "error");
+                    }
+                });
+        
+                $('#viewInvoiceModal').modal('show');
             }
         
             function openPrintModal(reportId) {

@@ -15,50 +15,50 @@
                 </div>
 
                 <!-- Filters Form -->
-                <form class="flex flex-wrap items-end gap-2" aria-label="Invoice Filters">
-                    <!-- Search Input -->
-                    <div class="flex flex-col">
-                        <label for="search" class="text-sm text-gray-700 dark:text-gray-300 mb-1">Search by Title or User</label>
-                        <input id="search" type="text" placeholder="e.g. Sales Invoice, John Doe"
-                            class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-60" />
-                    </div>
+                <form action="{{ route('invoice') }}" method="GET" class="flex flex-wrap items-end gap-2" aria-label="Invoice Filters">
+                   <!-- Search Input -->
+                   <div class="flex flex-col">
+                    <label for="search" class="text-sm text-gray-700 dark:text-gray-300 mb-1">Search by Title or User</label>
+                    <input id="search" type="text" name="user" id="user" placeholder="e.g. Sales Report, John Doe"
+                        class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-60" />
+                </div>
 
-                    <!-- Status Filter -->
-                    <div class="flex flex-col">
-                        <label for="status" class="text-sm text-gray-700 dark:text-gray-300 mb-1">Status</label>
-                        <select id="status"
-                            class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-48">
-                            <option selected>All Status</option>
-                            <option>Completed</option>
-                            <option>Pending</option>
-                            <option>Failed</option>
-                        </select>
-                    </div>
+                <!-- Status Filter -->
+                <div class="flex flex-col">
+                    <label for="status" class="text-sm text-gray-700 dark:text-gray-300 mb-1">Status</label>
+                    <select id="status" name="status"
+                        class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-48">
+                        {{-- <option selected>All Status</option> --}}
+                        <option selected>Completed</option>
+                        <option>Pending</option>
+                        <option>Failed</option>
+                    </select>
+                </div>
 
-                    <!-- Date Range Filters -->
-                    <div class="flex flex-col">
-                        <label for="start-date" class="text-sm text-gray-700 dark:text-gray-300 mb-1">Start Date</label>
-                        <input id="start-date" type="date"
-                            class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-48" />
-                    </div>
+                <!-- Date Range Filters -->
+                <div class="flex flex-col">
+                    <label for="start-date" class="text-sm text-gray-700 dark:text-gray-300 mb-1">Start Date</label>
+                    <input id="start-date" type="date" name="start_date"
+                        class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-48" />
+                </div>
 
-                    <div class="flex flex-col">
-                        <label for="end-date" class="text-sm text-gray-700 dark:text-gray-300 mb-1">End Date</label>
-                        <input id="end-date" type="date"
-                            class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-48" />
-                    </div>
+                <div class="flex flex-col">
+                    <label for="end-date" class="text-sm text-gray-700 dark:text-gray-300 mb-1">End Date</label>
+                    <input id="end-date" type="date" name="end_date"
+                        class="border-gray-300 dark:border-gray-600 rounded-lg text-sm py-2 px-3 focus:ring-2 focus:ring-blue-500 w-48" />
+                </div>
 
-                    <!-- Apply Filters Button -->
-                    <div class="flex flex-col gap-2 sm:flex-row sm:items-end">
-                        <button type="submit"
-                            class="bg-blue-600 hover:bg-blue-700 text-white text-sm py-2 px-4 rounded-lg flex items-center gap-2 transition duration-200">
-                            <i class="fas fa-filter"></i><span>Apply Filters</span>
-                        </button>
-                        <a href="{{ route('invoice') }}"
-                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white text-sm py-2 px-4 rounded-lg flex items-center gap-2 transition duration-200">
-                            <i class="fas fa-undo-alt"></i><span>Reset</span>
-                        </a>
-                    </div>
+                <!-- Apply Filters Button -->
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-end">
+                    <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white text-sm py-2 px-4 rounded-lg flex items-center gap-2 transition duration-200">
+                        <i class="fas fa-filter"></i><span>Apply Filters</span>
+                    </button>
+                    <a href="{{ route('invoice') }}"
+                        class="bg-gray-200 hover:bg-gray-300 text-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white text-sm py-2 px-4 rounded-lg flex items-center gap-2 transition duration-200">
+                        <i class="fas fa-undo-alt"></i><span>Reset</span>
+                    </a>
+                </div>
                 </form>
             </div>
 
@@ -100,17 +100,22 @@
                                 <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">{{ $val->status }}</span>
                             </td>
                             <td class="px-6 py-4 flex space-x-3">
-                                <a href="#" class="hover:text-blue-600 flex items-center space-x-1 transition duration-150 me-3" title="View Invoice">
+                                <a href="javascript:void(0)" onclick="openInvoiceViewModal({{ $val->id }})" class="hover:text-blue-600 flex items-center space-x-1 transition duration-150 me-3" title="View Invoice">
                                     <i class="fas fa-eye me-1"></i><span>View</span>
                                 </a>
-                                <a href="#" class="hover:text-gray-600 flex items-center space-x-1 transition duration-150 me-3" title="Print Invoice">
+                                <a href="{{ route('invoice.edit', $val->id) }}"  class="hover:text-blue-600 flex items-center space-x-1 transition duration-150 me-3" title="View Report">
+                                    <i class="fas fa-pencil me-1"></i><span>Edit</span>
+                                </a>
+                                <a href="{{ route('download.invoice.pdf', $val->id) }}" class="hover:text-gray-600 flex items-center space-x-1 transition duration-150 me-3" title="Print Invoice">
                                     <i class="fas fa-print me-1"></i><span>Print</span>
                                 </a>
-                                <a href="#" class="hover:text-indigo-600 flex items-center space-x-1 transition duration-150 me-3" title="Email Invoice">
+                                <a href="javascript:void(0)" onclick="openInvoiceEmailModal({{ $val->id }})"
+                                    class="hover:text-indigo-600 flex items-center space-x-1 transition duration-150 me-3" title="Email Report">
                                     <i class="fas fa-envelope me-1"></i><span>Email</span>
                                 </a>
-                                <a href="#" class="hover:text-indigo-600 flex items-center space-x-1 transition duration-150 me-3" title="Email Report">
-                                    <i class="fas fa-trash me-1"></i><span>Delete</span>
+                                <a href="javascript:void(0)" onclick="InvoiceconfirmDelete({{ $val->id }})"
+                                    class="hover:text-red-600 flex items-center space-x-1 transition duration-150 me-3" title="Delete Report">
+                                     <i class="fas fa-trash me-1"></i><span>Delete</span>
                                 </a>
                             </td>
                         </tr>
@@ -124,6 +129,79 @@
                     @endforelse  
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+        <!-- Email Modal -->
+        <div class="modal fade" id="emailModal" tabindex="-1" aria-labelledby="emailModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form id="" action="{{route('send.invoice.email')}}" method="post" enctype="multipart/form-data" class="modal-content shadow-lg border-0 rounded-lg">
+                    @csrf
+    
+                    <div class="modal-header bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                        <h5 class="modal-title" id="emailModalLabel">
+                            <i class="fas fa-envelope me-2"></i>Send Invoice via Email
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+    
+                    <div class="modal-body px-4 py-3">
+                        <div class="mb-3">
+                            <label for="to_email" class="form-label fw-semibold">To Email<span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="to_email" name="to_email" placeholder="recipient@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="to_name" class="form-label fw-semibold">To Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="to_name" name="to_name" placeholder="Enter Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label fw-semibold">Subject <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="subject" name="subject" placeholder="Enter subject here..." required>
+                        </div>
+    
+                        <div class="mb-3">
+                            <label for="content" class="form-label fw-semibold">Content/Body <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="content" name="content" rows="3" placeholder="Enter content/body here..." required></textarea>
+                        </div>
+    
+                        <div class="mb-3">
+                            <label for="attachment" class="form-label fw-semibold">Attachment</label>
+                            <input type="file" class="form-control" id="attachment" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx">
+                            <small class="text-muted">Optional – only PDF, DOC, DOCX, XLS, XLSX supported</small>
+                        </div>
+                    </div>
+    
+                    <div class="modal-footer d-flex justify-content-between px-4 py-3">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-1"></i>Send Email
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+       <!-- Invoice Details Modal -->
+    <div class="modal fade" id="viewInvoiceModal" tabindex="-1" aria-labelledby="viewInvoiceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg border-0 rounded-lg">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="viewInvoiceModalLabel">
+                        <i class="fas fa-file-alt me-2"></i>Invoice Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Loading...</p>
+                </div>
+            
+
+                <div class="modal-footer px-4 py-3">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Close
+                    </button>
+                </div>
             </div>
         </div>
     </div>
